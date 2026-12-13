@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460">
+  <rect width="1200" height="460" fill="#FBF7EE"/>
+  <text x="600" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#18181B" text-anchor="middle">System Architecture: Inverse Aerodynamic Optimization</text>
+
+  <!-- Node 1: CST -->
+  <g transform="translate(45, 110)">
+    <rect x="5" y="5" width="220" height="150" rx="10" fill="#18181B"/>
+    <rect x="0" y="0" width="220" height="150" rx="10" fill="#F2CC8F" stroke="#18181B" stroke-width="3"/>
+    <text x="110" y="36" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#18181B" text-anchor="middle">1. CST Geometry</text>
+    <text x="110" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18181B" text-anchor="middle">Au_0..5 (Upper)</text>
+    <text x="110" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18181B" text-anchor="middle">Al_0..5 (Lower)</text>
+    <text x="110" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18181B" text-anchor="middle">AoA in [-6, 10] deg</text>
+    <text x="110" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#3D405B" text-anchor="middle">120-pt Cosine Spacing</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <line x1="270" y1="185" x2="320" y2="185" stroke="#18181B" stroke-width="3"/>
+  <polygon points="320,178 334,185 320,192" fill="#18181B"/>
+
+  <!-- Node 2: Feature Builder + Penalty -->
+  <g transform="translate(338, 110)">
+    <rect x="5" y="5" width="230" height="150" rx="10" fill="#18181B"/>
+    <rect x="0" y="0" width="230" height="150" rx="10" fill="#81B29A" stroke="#18181B" stroke-width="3"/>
+    <text x="115" y="36" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#18181B" text-anchor="middle">2. Geometry &amp; Features</text>
+    <text x="115" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18181B" text-anchor="middle">Thickness [6%, 24%]</text>
+    <text x="115" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18181B" text-anchor="middle">TE Closure &amp; Bounds</text>
+    <text x="115" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18181B" text-anchor="middle">17-Feature Vector:</text>
+    <text x="115" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#18181B" text-anchor="middle">CST + Re, AoA, sin/cos, Re*AoA</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <line x1="573" y1="185" x2="623" y2="185" stroke="#18181B" stroke-width="3"/>
+  <polygon points="623,178 637,185 623,192" fill="#18181B"/>
+
+  <!-- Node 3: Surrogate -->
+  <g transform="translate(641, 110)">
+    <rect x="5" y="5" width="240" height="150" rx="10" fill="#18181B"/>
+    <rect x="0" y="0" width="240" height="150" rx="10" fill="#E07A5F" stroke="#18181B" stroke-width="3"/>
+    <text x="120" y="36" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#18181B" text-anchor="middle">3. RF Surrogate</text>
+    <text x="120" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18181B" text-anchor="middle">MultiOutputRegressor</text>
+    <text x="120" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18181B" text-anchor="middle">Predicts [Cl, Cd, Cm]</text>
+    <text x="120" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18181B" text-anchor="middle">300-Tree Ensemble Std</text>
+    <text x="120" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#18181B" text-anchor="middle">Uncertainty Regularization</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <line x1="886" y1="185" x2="936" y2="185" stroke="#18181B" stroke-width="3"/>
+  <polygon points="936,178 950,185 936,192" fill="#18181B"/>
+
+  <!-- Node 4: Export -->
+  <g transform="translate(954, 110)">
+    <rect x="5" y="5" width="200" height="150" rx="10" fill="#18181B"/>
+    <rect x="0" y="0" width="200" height="150" rx="10" fill="#F4EDE0" stroke="#18181B" stroke-width="3"/>
+    <text x="100" y="36" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#18181B" text-anchor="middle">4. Selig Export</text>
+    <text x="100" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18181B" text-anchor="middle">QBlade / XFOIL .dat</text>
+    <text x="100" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#18181B" text-anchor="middle">Coordinate .csv</text>
+    <text x="100" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#3D405B" text-anchor="middle">239-pt Closed Loop</text>
+  </g>
+
+  <!-- GA Feedback Loop -->
+  <path d="M 761,265 L 761,340 L 155,340 L 155,270" fill="none" stroke="#3D405B" stroke-width="3" stroke-dasharray="8,5"/>
+  <polygon points="148,274 155,260 162,274" fill="#3D405B"/>
+  <rect x="330" y="318" width="440" height="44" rx="8" fill="#FBF7EE" stroke="#3D405B" stroke-width="2.5"/>
+  <text x="550" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#3D405B" text-anchor="middle">GA Loop: Pop=60, Gen=50, Tournament k=4, BLX-alpha, Elitism=4</text>
+</svg>
