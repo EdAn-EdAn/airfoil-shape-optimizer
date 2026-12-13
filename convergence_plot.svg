@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <rect width="1200" height="420" fill="#FBF7EE"/>
+  <text x="600" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#18181B" text-anchor="middle">Objective Formulation &amp; Observed Operating Regimes</text>
+
+  <!-- Left Card: Objective -->
+  <g transform="translate(50, 80)">
+    <rect x="5" y="5" width="520" height="290" rx="10" fill="#18181B"/>
+    <rect x="0" y="0" width="520" height="290" rx="10" fill="#F4EDE0" stroke="#18181B" stroke-width="3"/>
+    <text x="260" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#18181B" text-anchor="middle">Fitness &amp; Validity Constraints</text>
+    <text x="32" y="85" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#E07A5F">fitness = -Cl/Cd + 30.0*geom_pen + 0.2*uncert</text>
+    <text x="32" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#18181B">• Lift bounds: 0.1 &lt; Cl &lt;= 2.5</text>
+    <text x="32" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#18181B">• Drag floor: Cd &gt; 0.003</text>
+    <text x="32" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#18181B">• Viscous efficiency cap: Cl/Cd &lt;= 160.0</text>
+    <text x="32" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#18181B">• Max thickness: 6% to 24% chord (x_max_t in [0.15, 0.55])</text>
+    <text x="32" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#18181B">• Trailing edge closure: |yu[-1] - yl[-1]| &lt;= 0.008</text>
+  </g>
+
+  <!-- Right Card: Observed Regimes -->
+  <g transform="translate(630, 80)">
+    <rect x="5" y="5" width="520" height="290" rx="10" fill="#18181B"/>
+    <rect x="0" y="0" width="520" height="290" rx="10" fill="#F4EDE0" stroke="#18181B" stroke-width="3"/>
+    <text x="260" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#18181B" text-anchor="middle">Observed Optimized Profiles</text>
+
+    <rect x="32" y="70" width="456" height="85" rx="8" fill="#81B29A" stroke="#18181B" stroke-width="2.5"/>
+    <text x="52" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#18181B">OPT_V40_RE266k (v = 4.0 m/s, c = 1.0 m)</text>
+    <text x="52" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#18181B">Re = 266,667 | 239 Selig/CSV coordinate points</text>
+
+    <rect x="32" y="175" width="456" height="85" rx="8" fill="#F2CC8F" stroke="#18181B" stroke-width="2.5"/>
+    <text x="52" y="207" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#18181B">OPT_V72_RE480k (v = 7.2 m/s, c = 1.0 m)</text>
+    <text x="52" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#18181B">Re = 480,000 | 239 Selig/CSV coordinate points</text>
+  </g>
+</svg>
