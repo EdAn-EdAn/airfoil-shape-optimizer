@@ -1,0 +1,50 @@
+{
+  "project": "Airfoil Shape Optimizer (CST + GA + Surrogate)",
+  "parameterization": {
+    "method": "Class-Shape Transformation (CST)",
+    "n_upper_weights": 6,
+    "n_lower_weights": 6,
+    "total_decision_variables": 13,
+    "bounds": {
+      "Au": [0.055, 0.460],
+      "Al": [-0.040, 0.350],
+      "AoA_deg": [-6.0, 10.0]
+    }
+  },
+  "surrogate_schema": {
+    "n_features": 17,
+    "features": [
+      "Au_0", "Au_1", "Au_2", "Au_3", "Au_4", "Au_5",
+      "Al_0", "Al_1", "Al_2", "Al_3", "Al_4", "Al_5",
+      "Re", "AoA", "sin_AoA", "cos_AoA", "Re_AoA"
+    ],
+    "outputs": ["Cl", "Cd", "Cm"],
+    "uncertainty_metric": "Mean tree-level std across 300-tree MultiOutputRegressor"
+  },
+  "genetic_algorithm": {
+    "population_size": 60,
+    "generations": 50,
+    "tournament_k": 4,
+    "elitism": 4,
+    "crossover": "BLX-alpha (alpha=0.3)",
+    "mutation_prob": 0.25,
+    "mutation_scale": 0.04,
+    "objective": "Minimize -Cl/Cd + 30.0 * geometry_penalty + 0.2 * uncertainty"
+  },
+  "observed_runs": [
+    {
+      "label": "OPT_V40_RE266k",
+      "velocity_ms": 4.0,
+      "chord_m": 1.0,
+      "reynolds_number": 266667,
+      "coordinate_points": 239
+    },
+    {
+      "label": "OPT_V72_RE480k",
+      "velocity_ms": 7.2,
+      "chord_m": 1.0,
+      "reynolds_number": 480000,
+      "coordinate_points": 239
+    }
+  ]
+}
